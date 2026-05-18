@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Recreo Burger - Manual Operativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --amarillo: #FFD700;
+            --negro: #000000;
+            --blanco: #FFFFFF;
+            --gris-oscuro: #1a1a1a;
+            --gris-claro: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: var(--negro);
+            color: var(--blanco);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--negro) 0%, var(--gris-oscuro) 100%);
+            border-bottom: 3px solid var(--amarillo);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--amarillo);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--amarillo);
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--negro) 0%, var(--gris-oscuro) 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--amarillo);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--amarillo);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            animation: slideDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gris-claro);
+            margin-bottom: 20px;
+        }
+
+        .valores {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .valor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .valor-icon {
+            font-size: 40px;
+            background: var(--amarillo);
+            color: var(--negro);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .valor-text {
+            font-weight: bold;
+            color: var(--amarillo);
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* SECCIONES */
+        .secciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .seccion-card {
+            background: linear-gradient(135deg, var(--gris-oscuro) 0%, var(--negro) 100%);
+            border: 2px solid var(--amarillo);
+            border-radius: 8px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seccion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--amarillo);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .seccion-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, var(--gris-oscuro) 100%);
+        }
+
+        .seccion-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .seccion-numero {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--negro);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .seccion-card h3 {
+            color: var(--amarillo);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .seccion-card p {
+            color: var(--gris-claro);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* CHECKLIST */
+        .checklist-container {
+            background: var(--gris-oscuro);
+            border-left: 4px solid var(--amarillo);
+            padding: 25px;
+            border-radius: 4px;
+            margin: 30px 0;
+        }
+
+        .checklist-title {
+            color: var(--amarillo);
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--amarillo);
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* BUENAS PRÁCTICAS */
+        .practicas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .practica-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, var(--gris-oscuro) 100%);
+            border: 1px solid var(--amarillo);
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .practica-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .practica-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .practica-card h4 {
+            color: var(--amarillo);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .practica-card p {
+            color: var(--gris-claro);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* DESTACADO */
+        .destacado {
+            background: linear-gradient(135deg, var(--amarillo) 0%, rgba(255, 215, 0, 0.8) 100%);
+            color: var(--negro);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--gris-oscuro);
+            border-top: 2px solid var(--amarillo);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--gris-claro);
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 10px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .valores {
+                gap: 20px;
+            }
+
+            .valor-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+
+        /* ANIMACIONES */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease;
+        }
+
+        /* BOTONES */
+        .btn {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--negro);
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+            background: #FFE933;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo">🍔 EL RECREO BURGER</div>
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#secciones">Secciones</a>
+                <a href="#practicas">Buenas Prácticas</a>
+                <a href="#checklists">Checklists</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <h1>MANUAL OPERATIVO Y DE FORMACIÓN</h1>
+        <p>Para Empleados de El Recreo Burger</p>
+
+        <div class="valores">
+            <div class="valor">
+                <div class="valor-icon">⚡</div>
+                <div class="valor-text">RAPIDEZ</div>
+            </div>
+            <div class="valor">
+                <div class="valor-icon">🤝</div>
+                <div class="valor-text">CERCANÍA</div>
+            </div>
+            <div class="valor">
+                <div class="valor-icon">⭐</div>
+                <div class="valor-text">CALIDAD</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+
+        <!-- SECCIONES -->
+        <section id="secciones">
+            <h2 style="color: var(--amarillo); font-size: 28px; margin-bottom: 30px; text-align: center;">
+                📋 MÓDULOS DE FORMACIÓN
+            </h2>
+
+            <div class="secciones">
+                <div class="seccion-card fade-in">
+                    <div class="seccion-numero">1</div>
+                    <h3>Apertura Cocina</h3>
+                    <p>18 pasos operativos para preparar la cocina. Incluye verificación de equipos, temperaturas y preparación de ingredientes.</p>
+                </div>
+
+                <div class="seccion-card fade-in">
+                    <div class="seccion-numero">2</div>
+                    <h3>Registro Temperaturas</h3>
+                    <p>Control diario crítico de cámaras frigoríficas y congeladores. Protocolos de seguridad alimentaria.</p>
+                </div>
+
+                <div class="seccion-card fade-in">
+                    <div class="seccion-numero">3</div>
+                    <h3>Apertura Sala</h3>
+                    <p>31 pasos para montar sala perfectamente. Limpieza, montaje de mesas, reposiciones y equipos.</p>
+                </div>
+
+                <div class="seccion-card fade-in">
+                    <div class="seccion-numero">4</div>
+                    <h3>Atención Cliente</h3>
+                    <p>Protocolo de bienvenida, toma de pedidos, servicio en mesa y manejo de incidencias.</p>
+                </div>
+
+                <div class="seccion-card fade-in">
+                    <div class="seccion-numero">5</div>
+                    <h3>Gestión Reservas</h3>
+                    <p>Sistema de reservas online, límites, turnos y políticas operativas.</p>
+                </div>
+
+                <div class="seccion-card fade-in">
+                    <div class="seccion-numero">6</div>
+                    <h3>Cierre Cocina</h3>
+                    <p>16 pasos de finalización de servicio. Limpieza profunda y cierre seguro.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHECKLISTS PRINCIPALES -->
+        <section id="checklists">
+            <h2 style="color: var(--amarillo); font-size: 28px; margin: 60px 0 30px 0; text-align: center;">
+                ✓ CHECKLISTS OPERATIVOS
+            </h2>
+
+            <!-- APERTURA COCINA -->
+            <div class="checklist-container">
+                <div class="checklist-title">
+                    🔥 APERTURA COCINA
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div style="grid-column: 1 / -1;">
+                        <div class="destacado">18 pasos operativos | Responsable: Equipo Cocina | Duración estimada: 45 minutos</div>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c1">
+                        <label for="c1">Quitar alarma</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c2">
+                        <label for="c2">Encender luces y aporte campana</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c3">
+                        <label for="c3">Cambiarse de ropa y fichar</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c4">
+                        <label for="c4">Encender freidoras, plancha y tostador vertical</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c5">
+                        <label for="c5">Encender y llenar baño maría de agua</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c6">
+                        <label for="c6">Preparar cubo metálico con utensilios (1/6 agua)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c7">
+                        <label for="c7">Sacar salsas y aderezos para servicio</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c8">
+                        <label for="c8">Calentar salsas en microondas y colocar en tápers</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c9">
+                        <label for="c9">Rellenar biberones</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c10">
+                        <label for="c10">Verificar carnes disponibles del día</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c11">
+                        <label for="c11">Verificar descongelación carnes próximo día</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c12">
+                        <label for="c12">Verificar tápers de entrantes rellenos</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c13">
+                        <label for="c13">Revisar checklist de producción</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c14">
+                        <label for="c14">Colocar papel en bandejas</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c15">
+                        <label for="c15">Preparar cajas de entrantes</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGISTRO TEMPERATURAS -->
+            <div class="checklist-container" style="border-left-color: var(--amarillo);">
+                <div class="checklist-title">
+                    🌡️ REGISTRO DE TEMPERATURAS (CRÍTICO)
+                </div>
+                <div class="destacado" style="margin: 0 0 20px 0;">
+                    Responsable: Equipo Cocina | Frecuencia: AL ABRIR | Registro: Hoja de temperaturas
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="t1">
+                    <label for="t1">Verificar Cámaras frigoríficas: 0-4°C ✓</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="t2">
+                    <label for="t2">Verificar Congeladores: -18°C o menor ✓</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="t3">
+                    <label for="t3">Registrar ambas temperaturas en hoja de control</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="t4">
+                    <label for="t4">Si está fuera de rango → Avisar al superior INMEDIATAMENTE</label>
+                </div>
+                <div class="destacado" style="margin-top: 15px; background: rgba(255, 100, 100, 0.2); border-color: #FF6464;">
+                    ⚠️ PROTOCOLO CRÍTICO: Si alguna temperatura está fuera de rango, comunicar inmediatamente al Jefe de Cocina/Encargado
+                </div>
+            </div>
+
+            <!-- APERTURA SALA -->
+            <div class="checklist-container">
+                <div class="checklist-title">
+                    🪑 APERTURA SALA
+                </div>
+                <div class="destacado">31 pasos operativos | Responsable: Personal Sala | Duración estimada: 1-1.5 horas</div>
+                <p style="color: var(--gris-claro); margin: 20px 0; font-size: 13px;">Checklist completo disponible en documento DOCX actualizado</p>
+            </div>
+        </section>
+
+        <!-- BUENAS PRÁCTICAS -->
+        <section id="practicas">
+            <h2 style="color: var(--amarillo); font-size: 28px; margin: 60px 0 30px 0; text-align: center;">
+                💡 BUENAS PRÁCTICAS OPERATIVAS
+            </h2>
+
+            <div class="practicas">
+                <div class="practica-card">
+                    <div class="practica-icon">✓</div>
+                    <h4>RAPIDEZ EN SERVICIO</h4>
+                    <p>Mantén ritmo ágil sin sacrificar calidad. Cada segundo cuenta. Anticipa necesidades del cliente.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">🎯</div>
+                    <h4>PRECISIÓN EN PEDIDOS</h4>
+                    <p>Confirma siempre cada comanda. Errores = retraso + insatisfacción. Comunica cambios a cocina.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">😊</div>
+                    <h4>SONRISA GENUINA</h4>
+                    <p>Tu actitud es el 50% de la experiencia. Sonríe con contacto visual. Haz sentir bienvenido al cliente.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">🧹</div>
+                    <h4>LIMPIEZA PROFUNDA</h4>
+                    <p>La higiene no es negociable. Limpiar ≠ frotar superficialmente. Cada rincón importa. Sin excepciones.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">📋</div>
+                    <h4>REGISTRO EXACTO</h4>
+                    <p>Documenta todo. Temperaturas, incidencias, cambios. Los registros son evidencia de profesionalismo.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">🔄</div>
+                    <h4>COMUNICACIÓN CLARA</h4>
+                    <p>Comunica problemas al superior INMEDIATAMENTE. No improvises soluciones. Trabaja en equipo.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">⚡</div>
+                    <h4>PROACTIVIDAD</h4>
+                    <p>No esperes instrucciones. Prevé necesidades. Ayuda otros departamentos. Sé el empleado que marca diferencia.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">👥</div>
+                    <h4>TRABAJO EN EQUIPO</h4>
+                    <p>El Recreo funciona porque el equipo funciona. No es "tu trabajo" o "su trabajo". Es nuestro trabajo.</p>
+                </div>
+
+                <div class="practica-card">
+                    <div class="practica-icon">🎓</div>
+                    <h4>APRENDIZAJE CONTINUO</h4>
+                    <p>Pregunta, aprende, mejora. Cada turno es oportunidad de ser mejor. Profesionalidad = crecimiento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTACADO FINAL -->
+        <div class="destacado" style="margin-top: 60px; font-size: 18px;">
+            🌟 ERES EL EMBAJADOR DE EL RECREO BURGER 🌟
+            <br><br>
+            Tu profesionalismo, dedicación y sonrisa determinan si el cliente vuelve.
+            <br>
+            Rapidez • Cercanía • Calidad
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 20px; color: var(--amarillo); margin-bottom: 15px;">🍔 EL RECREO BURGER</p>
+            <p>Manual Operativo y de Formación - Versión 1.0 | Mayo 2026</p>
+            <p>Documento Oficial para Empleados</p>
+            <p style="margin-top: 20px; font-size: 12px;">© El Recreo Burger - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+</body>
+</html>
